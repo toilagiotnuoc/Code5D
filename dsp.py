@@ -21,25 +21,29 @@ def speech_power(s, drop_db=30.0):
 
 def mix(s, noise, snr_db, rng, gain=None):
     """Trộn nhiễu cộng vào lệnh sạch s ở SNR cho trước.
-    Trả về (y_full, g): y_full = [đoạn nền LEAD mẫu | lệnh + nhiễu], g là hệ số nhân nhiễu.
+    Trả về hỗn hợp và RMS nhiễu thực trong cửa sổ lệnh sau khi chống quá đỉnh.
     gain: nếu cho trước (mẫu lớp im lặng) thì dùng thẳng g này, để nhiễu có cùng mức tuyệt đối
     như ở các mẫu lệnh cùng điều kiện -> đo tỉ lệ phát nhầm lệnh khi chỉ có nhiễu nền.
       SNR = 10 log10(Ps / (g^2 Pn))  =>  g = sqrt(Ps / (Pn 10^(SNR/10)))"""
     L = C.LEAD + len(s)
-    start = rng.integers(0, len(noise) - L)
+    if len(noise) < L:
+        raise ValueError("Đoạn nhiễu ngắn hơn cửa sổ lệnh và phần nền.")
+    start = rng.integers(0, max(1, len(noise) - L))
     n = noise[start:start + L]
     Pn = np.mean(n[C.LEAD:] ** 2)
+    if not np.isfinite(Pn) or Pn <= 0:
+        raise ValueError("Đoạn nhiễu có công suất bằng 0 hoặc không hợp lệ.")
     if gain is None:
         Ps = speech_power(s)
         g = np.sqrt(Ps / (Pn * 10 ** (snr_db / 10)))
     else:
-        g = gain / np.sqrt(Pn)            # gain = độ lệch chuẩn nhiễu mong muốn
+        g = gain / np.sqrt(Pn)            # gain = RMS nhiễu mong muốn
     y = g * n
     y[C.LEAD:] += s
     peak = np.max(np.abs(y))
-    if peak > C.PEAK_MAX:                 # chống cắt đỉnh: thu nhỏ cả tiếng nói và nhiễu -> SNR không đổi
-        y *= C.PEAK_MAX / peak
-    return y, g * np.sqrt(Pn)          # trả về độ lệch chuẩn nhiễu đã dùng
+    scale = C.PEAK_MAX / peak if peak > C.PEAK_MAX else 1.0
+    y *= scale
+    return y, g * np.sqrt(Pn) * scale
 
 
 def measured_snr(s, y_full):

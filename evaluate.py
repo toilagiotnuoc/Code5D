@@ -17,27 +17,39 @@ from tune import conditions
 METHODS = ["P0", "P1", "P2"]
 
 
-def load_models():
+def load_models(folder):
     import tensorflow as tf
-    d = np.load(C.WORK / "norm.npz")
+    d = np.load(folder / "norm.npz")
     stats = (d["mu"], d["sd"])
     out = {}
     for s in C.TRAIN_SEEDS:
-        m = tf.keras.models.load_model(C.WORK / f"dscnn_s{s}.keras")
+        m = tf.keras.models.load_model(folder / f"dscnn_s{s}.keras")
         out[s] = (lambda X, m=m: np.argmax(m.predict(normalize(batch_logmel(X), stats), verbose=0), axis=1))
     return out
 
 
-def bootstrap_ci(y, p, groups, n=1000, seed=0):
-    rng = np.random.default_rng(seed)
-    g = np.array([f"{a}_{i}" if a == "sil" else a for i, a in enumerate(groups)])   # mỗi mẫu im lặng là 1 nhóm
-    ug = np.unique(g)
-    idx = {u: np.where(g == u)[0] for u in ug}
-    vals = []
-    for _ in range(n):
-        pick = np.concatenate([idx[u] for u in rng.choice(ug, len(ug))])
-        vals.append(macro_f1(y[pick], p[pick]))
-    return np.percentile(vals, [2.5, 97.5])
+def bootstrap_f1(y, predictions, speakers, n=1000, seed=0):
+    """Cùng mẫu bootstrap cho mọi seed và phương pháp. Trả mảng (seed, lần lặp)."""
+    groups = [f"sil:{i}" if speaker == "sil" else f"spk:{speaker}"
+              for i, speaker in enumerate(speakers)]
+    labels, idx = np.unique(groups, return_inverse=True)
+    size = len(labels)
+    weights = np.random.default_rng(seed).multinomial(size, np.full(size, 1 / size), size=n)
+    k = len(C.CLASSES)
+    scores = []
+    for pred in predictions:
+        # Gộp ma trận nhầm lẫn theo người trước khi lấy mẫu có hoàn lại.
+        counts = np.zeros((size, k, k), dtype=np.int64)
+        np.add.at(counts, (idx, y, pred), 1)
+        matrices = (weights @ counts.reshape(size, -1)).reshape(n, k, k)
+        den = matrices.sum(axis=1) + matrices.sum(axis=2)
+        tp = np.diagonal(matrices, axis1=1, axis2=2)
+        scores.append((2 * tp / np.maximum(den, 1)).mean(axis=1))
+    return np.stack(scores)
+
+
+def interval(values):
+    return np.percentile(values, [2.5, 97.5])
 
 
 def mcnemar(y, pa, pb):
@@ -75,8 +87,18 @@ def timing(predict_one, X, params, n=100):
     return pd.DataFrame(rows)
 
 
-def main(models=None):
-    models = models or load_models()
+def main(models=None, controls=None):
+    paired = models is None or controls is not None
+    if models is None:
+        manifest = C.WORK / "paired_train.json"
+        if not manifest.exists() or json.loads(manifest.read_text())["seeds"] != C.TRAIN_SEEDS:
+            raise SystemExit("Cần chạy train.py cho đủ hai nhóm với cùng seed.")
+        models = load_models(C.WORK)
+        controls = load_models(C.WORK / "control")
+    if paired and (set(models) != set(controls) or set(models) != set(C.TRAIN_SEEDS)):
+        raise ValueError("Hai nhóm phải dùng cùng bộ seed.")
+    C.FIG.mkdir(exist_ok=True)
+    baseline = {}
     params = json.load(open(C.WORK / "params.json"))
     X, y, spk = load_split("test")
     noise = load_noise("test")
@@ -89,6 +111,9 @@ def main(models=None):
             for s, pred in models.items():
                 p = pred(Z)
                 preds[(cond, meth, s)] = p
+                if paired:
+                    # Dùng chính mảng sau lọc, không đọc lại hoặc trộn lại cho đối chứng.
+                    baseline[f"control|{cond}|{meth}|{s}"] = controls[s](Z)
                 r = {"dieu_kien": cond, "nhieu": nz or "sach", "snr": snr, "method": meth, "seed": s,
                      "macro_f1": macro_f1(y, p), "accuracy": float(np.mean(p == y)),
                      "phat_nham_khi_im_lang": false_trigger(y, p)}
@@ -101,18 +126,24 @@ def main(models=None):
     s0 = C.TRAIN_SEEDS[0]
     summ = df.groupby(["dieu_kien", "method"]).agg(f1_tb=("macro_f1", "mean"), f1_sd=("macro_f1", "std"),
                                                   phat_nham=("phat_nham_khi_im_lang", "mean")).reset_index()
-    ci, mc = [], []
+    ci, mc, delta = [], [], []
+    samples = {(cond, method): bootstrap_f1(y, [preds[cond, method, seed] for seed in models], spk).mean(axis=0)
+               for cond, method in summ[["dieu_kien", "method"]].itertuples(index=False, name=None)}
     for _, r in summ.iterrows():
         p = preds[(r.dieu_kien, r.method, s0)]
-        ci.append(bootstrap_ci(y, p, spk))
+        draws = samples[r.dieu_kien, r.method]
+        ci.append(interval(draws))
+        delta.append(interval(draws - samples[r.dieu_kien, "P0"]))
         if r.method != "P0":
             b, c, pv = mcnemar(y, preds[(r.dieu_kien, "P0", s0)], p)
             mc.append({"dieu_kien": r.dieu_kien, "so_sanh": f"{r.method} vs P0", "P0_dung_rieng": b,
                        f"{r.method}_dung_rieng": c, "p_value": pv})
-    summ["ci95_low_seed1"], summ["ci95_high_seed1"] = [c[0] for c in ci], [c[1] for c in ci]
+    summ["ci95_low"], summ["ci95_high"] = zip(*ci)
+    summ["delta_vs_P0_low"], summ["delta_vs_P0_high"] = zip(*delta)
     summ.to_csv(C.WORK / "bang_tong_hop.csv", index=False)
     pd.DataFrame(mc).to_csv(C.WORK / "mcnemar.csv", index=False)
-    np.savez(C.WORK / "predictions.npz", y=y, **{f"{a}|{b}|{c}": v for (a, b, c), v in preds.items()})
+    np.savez(C.WORK / "predictions.npz", y=y, speakers=np.asarray(spk, dtype=str),
+             **baseline, **{f"{a}|{b}|{c}": v for (a, b, c), v in preds.items()})
 
     one = models[s0]
     t = timing(lambda z: one(z), X, params)

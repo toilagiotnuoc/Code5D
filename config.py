@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "data" / "vkyc" / "recordings"   # giải nén các file ZIP của vkyc-data vào đây (mỗi lệnh một thư mục)
 NOISE_DIR = ROOT / "data" / "noise"               # quat.wav, tv.wav: dev/test; quat_train.wav, tv_train.wav: chỉ cho lớp im lặng khi huấn luyện
-WORK = ROOT / "work"                              # dữ liệu đã xử lý, mô hình, kết quả
-FIG = ROOT / "figs"
+WORK = ROOT / "work_v7"                           # tách khỏi kết quả lịch sử
+FIG = ROOT / "figs_v7"
 
 # ---- Tín hiệu ----
 FS = 16000             # tần số lấy mẫu (Hz)
@@ -56,5 +56,7 @@ FMIN, FMAX = 20, 8000
 
 # ---- Huấn luyện ----
 EPOCHS = 40
+PATIENCE = 8
+WARMUP_EPOCHS = 10
 BATCH = 64
 LR = 1e-3

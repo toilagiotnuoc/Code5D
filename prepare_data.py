@@ -1,6 +1,6 @@
 """Bước 1: đọc vkyc-data, chọn lớp, chuẩn hóa 16 kHz / 2 s, chia theo người nói, tách file nhiễu.
 Chạy:  python prepare_data.py
-Kết quả: work/{train,dev,test}.npz, work/meta.csv, work/noise_{dev,test}.npz"""
+Kết quả: work_v7/{train,dev,test}.npz, work_v7/meta.csv, work_v7/noise_{dev,test}.npz"""
 import numpy as np
 import pandas as pd
 import config as C
@@ -79,8 +79,13 @@ def real_noise_silence(n, rng, ps_ref):
 
 
 def main():
+    missing = [C.NOISE_DIR / f for f in [*(n + ".wav" for n in C.NOISES), *C.NOISE_TRAIN.values()]
+               if not (C.NOISE_DIR / f).is_file()]
+    if not C.RAW_DIR.exists() or missing:
+        raise SystemExit(f"Kiểm tra thư mục {C.RAW_DIR} và các file nhiễu còn thiếu: {missing}")
     rng = np.random.default_rng(C.SEED)
     C.WORK.mkdir(exist_ok=True)
+    (C.WORK / "paired_train.json").unlink(missing_ok=True)
     df = list_recordings()
     df["label"] = np.where(df.cmd.isin(C.COMMANDS), df.cmd, C.OTHER)
     df["split"] = split_speakers(df, rng)
@@ -108,7 +113,7 @@ def main():
     X = [x for x in X if x is not None]
     if skipped:
         sk = pd.DataFrame(skipped); sk.to_csv(C.WORK / "bo_qua.csv", index=False)
-        print(f"Loai {len(sk)} ban ghi nen on/hong (chi tiet: work/bo_qua.csv):", sk.lenh.value_counts().to_dict())
+        print(f"Loai {len(sk)} ban ghi nen on/hong (chi tiet: work_v7/bo_qua.csv):", sk.lenh.value_counts().to_dict())
     print(f"{len(df)} mau lenh/khac; {too_long} mau dai hon {C.CLIP_S} s da duoc cat quanh tam nang luong")
     print("So nguoi noi train/dev/test:", df.groupby("split").speaker.nunique().to_dict())
 
@@ -121,6 +126,8 @@ def main():
     pick = rng2.choice(tr_cmd, min(500, len(tr_cmd)), replace=False)
     ps_ref = float(np.median([speech_power(X[i] / 32767) for i in pick]))
     tr_sil = np.where(sp == "train")[0]
+    # Cùng thứ tự với các hàng im lặng trong train.npz. Chỉ thay phần này cho đối chứng.
+    np.save(C.WORK / "silence_control.npy", np.stack([to_int16(sil[i]) for i in tr_sil]))
     thay = rng2.choice(tr_sil, int(C.SIL_REAL_FRAC * len(tr_sil)), replace=False)
     real, names = real_noise_silence(len(thay), rng2, ps_ref)
     for j, i in enumerate(thay):

@@ -5,53 +5,43 @@ giữ nguyên trọng số và so sánh 3 cấu hình tiền xử lý trên cùn
 **P0** đối chứng (bỏ qua) · **P1** lọc thông dải Butterworth · **P2** phổ trừ.
 Nhiễu quạt và TV ở 10, 0, −5 dB và điều kiện sạch.
 
-## 0. Hai notebook
-- `Nhom5D_Notebook_GiaiThich_v1.ipynb` – **bản gửi thầy**: giải thích từng khối (trộn SNR, Butterworth, phổ trừ, log-mel, DS-CNN, McNemar) có công thức, mã và kết quả đã chạy sẵn trên tín hiệu tổng hợp; mở ra là xem được, không cần dữ liệu.
-- `Nhom5D_chay_thi_nghiem.ipynb` – hướng dẫn chạy toàn bộ thí nghiệm trên vkyc-data, từng bước có ô kiểm tra.
+## Chạy bản v7
 
-## 1. Cài đặt
+Từ thư mục Code5D, dùng cùng môi trường Python cho terminal và kernel. Đã kiểm tra phần tính toán trên Python 3.14.6 với TensorFlow 2.22.0rc0. Khi tạo môi trường mới, nên dùng Python 3.11 hoặc 3.12 để cài bản TensorFlow ổn định.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v test_v7
+python -m jupyterlab
 ```
-pip install -r requirements.txt
-```
-Python 3.10+. `pilot.py` và `prepare_data.py` không cần TensorFlow.
 
-## 2. Chuẩn bị dữ liệu
-1. Tải https://github.com/nmnhut/vkyc-data, giải nén các file ZIP trong `recordings/` vào
-   `data/vkyc/recordings/<ten_lenh>/*.wav` (mỗi lệnh một thư mục).
-   Kiểm tra tên thư mục 6 lệnh khớp `config.COMMANDS` (`mo_tivi`, `tat_tivi`, `mo_dieu_hoa`,
-   `tat_dieu_hoa`, `mo_nhac`, `tat_nhac`); nếu khác thì sửa trong `config.py`.
-2. Thu nhiễu bằng **cùng một điện thoại**, đặt cách 1–2 m, mỗi loại ≥ 10 phút, lưu WAV:
-   `data/noise/quat.wav` (quạt đứng, số 2) và `data/noise/tv.wav` (TV phát thời sự/nhạc).
-   Nửa đầu mỗi file dùng cho tập dev, nửa sau cho tập test.
+Mở [notebook v7](Nhom5D_chay_thi_nghiem_v7.ipynb) và chạy từ trên xuống sau khi chuẩn bị dữ liệu. [Notebook v6 gốc](Nhom5D_chay_thi_nghiem_v6.ipynb) chỉ dùng để xem số liệu lịch sử. Các module hiện tại dùng thư mục mới, không cần chuyển hay đổi tên work và work_v1. Chạy lại sẽ ghi đè các tệp cùng tên trong work_v7 và figs_v7.
 
-## 3. Chạy bằng Jupyter (khuyên dùng)
-Mở `Nhom5D_chay_thi_nghiem.ipynb` trong thư mục này và chạy lần lượt từng ô. Notebook tự giải nén các file ZIP của vkyc-data đặt trong `data/vkyc_zip/`.
+### Dữ liệu cần chuẩn bị
 
-## 3b. Hoặc chạy từng bước bằng dòng lệnh
-| Bước | Lệnh | Kết quả |
-|---|---|---|
-| 1 | `python figures.py` | `figs/so_do_khoi.png`, `figs/butterworth.png` |
-| 2 | `python prepare_data.py` | `work/{train,dev,test}.npz`, `work/meta.csv`, nhiễu dev/test |
-| 3 | `python pilot.py` | kiểm tra SNR đo lại, spectrogram đầu ra bộ lọc, khả năng phân biệt mở/tắt |
-| 4 | `python train.py` | `work/dscnn_s{1,2,3}.keras` (huấn luyện trên dữ liệu sạch) |
-| 5 | `python tune.py` | `work/params.json`: dải Butterworth và (α, β) phổ trừ chọn trên tập dev |
-| 6 | `python evaluate.py` | `work/bang_tong_hop.csv`, `mcnemar.csv`, `thoi_gian.csv`, hình trong `figs/` |
+- Dùng [vkyc-data](https://github.com/nmnhut/vkyc-data). Đặt ZIP theo tên từng lệnh trong data/vkyc_zip để notebook giải nén hoặc tự giải nén vào `data/vkyc/recordings/<tên_lệnh>/*.wav`. Cần sáu thư mục mo_tivi, tat_tivi, mo_dieu_hoa, tat_dieu_hoa, mo_nhac, tat_nhac và các thư mục lệnh khác. Tên WAV bắt đầu bằng mã người nói trước dấu gạch dưới.
+- Đặt bốn bản ghi riêng trong data/noise. Dùng quat.wav và tv.wav cho dev/test, mỗi tệp chia đôi theo thời gian. Dùng quat_train.wav và tv_train.wav riêng cho train, thu ở thời điểm hoặc vị trí khác. Nên thu khoảng 10 phút mỗi tệp. Không sao chép đoạn dev/test sang train.
+- Nếu nguồn là M4A, đặt hậu tố _goc.m4a thay .wav để notebook chuyển đổi bằng imageio-ffmpeg. Chạy dòng lệnh yêu cầu đã có WAV và đã giải nén dữ liệu.
 
-Hoặc `python run_all.py`.
+### Chạy bằng dòng lệnh
 
-## 4. Tệp mã
-| Tệp | Nội dung |
+Dùng `python run_all.py` hoặc chạy từng bước sau. Khi thay dữ liệu, chạy lại từ đầu.
+
+| Lệnh | Kết quả |
 |---|---|
-| `config.py` | mọi tham số (fs, độ dài, lớp, SNR, bậc lọc, STFT, huấn luyện) |
-| `audio_io.py` | đọc WAV, đổi mono 16 kHz, cắt/đệm 2 s quanh tâm năng lượng |
-| `dsp.py` | công suất tiếng nói, trộn nhiễu theo SNR, Butterworth, phổ trừ |
-| `features.py` | log-mel 40 dải bằng NumPy |
-| `model.py` | DS-CNN (~24 nghìn tham số) |
-| `common.py` | tạo điều kiện nhiễu, macro-F1, nhầm lẫn trong cặp mở/tắt |
-| `tests/smoke_test.py` + `tools/make_fake_data.py` | chạy thử toàn bộ code bằng dữ liệu giả, không cần TensorFlow |
+| python figures.py | Sơ đồ và đáp ứng Butterworth trong figs_v7 |
+| python prepare_data.py | Chia người nói 70/15/15, lưu các tập và silence_control.npy |
+| python pilot.py | Kiểm tra trộn SNR và phổ |
+| python train.py | Hai nhóm × ba seed, mô hình đối chứng trong work_v7/control |
+| python tune.py | Chọn tham số trên dev với seed đầu của nhóm chính |
+| python evaluate.py | Đánh giá đồng thời hai nhóm trên cùng đầu vào và tham số, lưu predictions.npz |
+| python rq5.py | Bảng rq5_bang.csv, rq5_chi_tiet.csv và hình rq5_so_sanh.png |
 
-## 5. Nguyên tắc để kết quả đáng tin
-- Chia theo **người nói** (70/15/15); người trong tập test không có trong train/dev.
-- Tham số bộ lọc chỉ chọn trên **dev**; tập **test** chỉ dùng một lần ở bước 6.
-- Cùng một seed trộn nhiễu cho mọi phương pháp → so sánh ghép cặp (McNemar).
-- `tools/make_fake_data.py` chỉ để kiểm tra code; **không** báo cáo số liệu từ dữ liệu giả.
+### Đọc kết quả
+
+Các bảng nằm trong work_v7. Trong RQ5, lan_1 là đối chứng với toàn bộ im lặng nhân tạo, lan_2 thay một nửa im lặng train bằng nhiễu thật. Hai nhóm dùng cùng lịch dừng sớm (bỏ qua 10 epoch đầu, patience 8), tập dev, thứ tự mẫu và seed. Thống kê chuẩn hóa được tính riêng từ train của từng nhóm. RQ5 không đọc các lần chạy lịch sử. P0 là so sánh chính vì P1 và P2 được chọn trên dev của nhóm lan_2.
+
+- bang_tong_hop.csv chứa macro-F1 trung bình các seed và khoảng 95% (ci95_low, ci95_high). Hai cột delta_vs_P0_low và delta_vs_P0_high là khoảng của chênh lệch so với P0.
+- rq5_bang.csv báo cáo f1_tang = lan_2 − lan_1 và khoảng delta_low đến delta_high. Đọc cùng tỉ lệ phát nhầm và bỏ sót.
+- Bootstrap ghép cặp dùng 1.000 lượt lấy mẫu lại theo người nói, mỗi mẫu im lặng là một nhóm riêng. Mỗi lượt tính macro-F1 từng seed rồi lấy trung bình trên các seed cố định. Khoảng này không bao gồm biến động do chọn seed mới. Các khoảng dùng riêng từng so sánh, chưa hiệu chỉnh đa kiểm định.
+- p_value trong mcnemar.csv và rq5_bang.csv chỉ áp dụng cho đúng/sai ghép cặp của seed đầu. Không suy ra ý nghĩa thống kê của chênh lệch macro-F1 từ p_value.

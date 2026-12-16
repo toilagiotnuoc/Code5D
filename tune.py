@@ -1,7 +1,7 @@
 """Bước 4: chọn tham số bộ lọc trên tập DEV (không bao giờ dùng tập test để chọn).
 P1: dải thông trong BP_CANDIDATES; P2: (alpha, beta) trong lưới SS_ALPHA x SS_BETA.
 Tiêu chí: macro-F1 trung bình trên 7 điều kiện dev (sạch + 2 nhiễu x 3 SNR).
-Chạy:  python tune.py   -> work/params.json, work/tune.csv"""
+Chạy:  python tune.py   -> work_v7/params.json, work_v7/tune.csv"""
 import json, itertools
 import numpy as np
 import pandas as pd
