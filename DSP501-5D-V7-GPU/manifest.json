@@ -1,0 +1,60 @@
+{
+  "classes": [
+    "dat_ho_boi",
+    "dat_san_tap",
+    "dat_tiec",
+    "doc_email",
+    "dong_cua",
+    "mo_cua",
+    "mo_dieu_hoa",
+    "mo_email",
+    "mo_nhac",
+    "mo_tivi",
+    "soan_email",
+    "tat_dieu_hoa",
+    "tat_email",
+    "tat_nhac",
+    "tat_tivi",
+    "thanh_toan_hoa_don_bao_tri",
+    "thanh_toan_hoa_don_mua_hang",
+    "thanh_toan_hoa_don_ve_sinh",
+    "tra_loi_email"
+  ],
+  "files": 15556,
+  "noise": {
+    "quat": "f8493189cd303d93930e54c89c0837387dcfa79b2a22de4963f0e61ceba65337",
+    "tv": "bc4492a8fbf9db6ab7549d418ab7ddce996ce9696c6968eff1843e5a30c96e74",
+    "quat_train": "80b3028c77a8357956a405799a29bb9427aa7f0405b3fc243342e3d2c5336c14",
+    "tv_train": "6a8203c4448be1fcef2055dc915806a1b4d4aaeba9e572f766d0d1586323a760"
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 40,
+  "batch": 64,
+  "split": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "seed": 2026,
+  "code": {
+    "audio_io.py": "8fa805682d26c94ad3bc188a197b719d61020010b28e92b346be727e6c285b8a",
+    "common.py": "d2ff670e9bcf137d15f91fa3166f22c8c98409a97fc65d93d60940b61873ef72",
+    "config.py": "f727d54f6021702241bab33b69882b52eb3c17bc4c5b38c34847f7686a48bc40",
+    "dsp.py": "6397e4b81d6319f59f1476e16cd3bfa65164b884edcddf30c13a9ebb0583ca7e",
+    "evaluate.py": "bf0ae6be0baea71c55ebf78c76e767149dd2bbee61fb71938ad293875072be48",
+    "features.py": "7b134613530a443a82fe47b6eab8f5fe6aab376da938b62634efc6dfe8f0461f",
+    "figures.py": "4074442c02b97379d986c88710bcca6b87a9e2f9174c3fd2807c82bdede25be1",
+    "model.py": "a62baa5572ecde44f9a9cc8f3d638c813121b6e981d67de2261dca27fa81d4f5",
+    "pilot.py": "dda000aed45a111223fdf7de45521e399180f4caade4a91496deff93fc2dc750",
+    "prepare_data.py": "c1f0bf9c2da23c6d8df3fdf8cce2ff222fa2ca912cfeb7fb5924dc510957484e",
+    "rq5.py": "c642481cc7ca4daa789a1323a2a3928b18992ce1f5025c37bc2c3a6509b1d3b0",
+    "run_all.py": "edbbd3e9954fc9a6832cc162ead7cb9e5246c15064097c790a2c79727ad758a1",
+    "test_v7.py": "e2eb78a77399498d172f227a75175b905585f44732eb2bf9841eaa0b748369e3",
+    "train.py": "72ccd31ef00c4f4b323c46a7997196ce48003bcc75c3c1515a9ce7b4dfccee6d",
+    "tune.py": "74c7f3a8ab4270085bbc77449e916007108f9caecbbcd398fd0bce5f2bac6863"
+  }
+}

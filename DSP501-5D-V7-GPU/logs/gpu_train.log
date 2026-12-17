@@ -1,0 +1,393 @@
+2026-12-17 07:26:52 2.14.1+cu130 13.0 True
+2026-12-17 07:26:52 NVIDIA GeForce RTX 5060 Laptop GPU (12, 0) (7385120768, 8518369280)
+2026-12-17 07:27:01 Keras 3.16.0.dev2026100804 torch
+2026-12-17 07:27:11 BEGIN mixed_s1 device cuda:0 resume 0
+Model: "functional"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ input_layer (InputLayer)        │ (None, 198, 40, 1)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 99, 20, 64)     │         2,560 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu (ReLU)                    │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d                │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_1 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_2 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_1              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_3 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_4           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_4 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_2              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_5           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_5 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_6           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_6 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_3              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_7           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_7 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_4 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_8           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_8 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 64)             │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 8)              │           520 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 24,072 (94.03 KB)
+ Trainable params: 22,920 (89.53 KB)
+ Non-trainable params: 1,152 (4.50 KB)
+2026-12-17 07:27:29 mixed_s1 epoch 01/40 loss=1.81042 accuracy=0.29649 val_loss=2.08824 val_accuracy=0.11447 18.143 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:33 mixed_s1 epoch 02/40 loss=1.48780 accuracy=0.44759 val_loss=2.13684 val_accuracy=0.11447 4.079 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:37 mixed_s1 epoch 03/40 loss=1.26080 accuracy=0.58177 val_loss=2.20664 val_accuracy=0.11447 4.08 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:42 mixed_s1 epoch 04/40 loss=1.03480 accuracy=0.69780 val_loss=2.38163 val_accuracy=0.15335 4.08 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:46 mixed_s1 epoch 05/40 loss=0.87856 accuracy=0.75734 val_loss=2.12192 val_accuracy=0.25162 4.238 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:50 mixed_s1 epoch 06/40 loss=0.74207 accuracy=0.80995 val_loss=1.57825 val_accuracy=0.36609 4.074 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:54 mixed_s1 epoch 07/40 loss=0.63483 accuracy=0.83993 val_loss=0.87949 val_accuracy=0.75162 4.043 s | peak CUDA 1200.1 MiB
+2026-12-17 07:27:58 mixed_s1 epoch 08/40 loss=0.54906 accuracy=0.85971 val_loss=0.62259 val_accuracy=0.85313 4.165 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:02 mixed_s1 epoch 09/40 loss=0.50525 accuracy=0.86909 val_loss=0.75938 val_accuracy=0.74406 4.038 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:06 mixed_s1 epoch 10/40 loss=0.44517 accuracy=0.88458 val_loss=0.76993 val_accuracy=0.71598 4.019 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:11 mixed_s1 epoch 11/40 loss=0.41374 accuracy=0.89458 val_loss=0.33889 val_accuracy=0.90713 4.063 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:15 mixed_s1 epoch 12/40 loss=0.36394 accuracy=0.90681 val_loss=0.35315 val_accuracy=0.90929 4.11 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:19 mixed_s1 epoch 13/40 loss=0.32126 accuracy=0.91456 val_loss=0.31593 val_accuracy=0.92873 4.04 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:23 mixed_s1 epoch 14/40 loss=0.32493 accuracy=0.91558 val_loss=0.34705 val_accuracy=0.88337 3.983 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:27 mixed_s1 epoch 15/40 loss=0.29167 accuracy=0.92149 val_loss=0.35081 val_accuracy=0.89201 3.979 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:31 mixed_s1 epoch 16/40 loss=0.27583 accuracy=0.92435 val_loss=0.45450 val_accuracy=0.83693 4.003 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:35 mixed_s1 epoch 17/40 loss=0.25542 accuracy=0.93781 val_loss=0.30162 val_accuracy=0.90173 4.002 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:39 mixed_s1 epoch 18/40 loss=0.23629 accuracy=0.93597 val_loss=0.19966 val_accuracy=0.94384 3.859 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:43 mixed_s1 epoch 19/40 loss=0.22203 accuracy=0.93883 val_loss=0.31549 val_accuracy=0.91253 3.827 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:47 mixed_s1 epoch 20/40 loss=0.21443 accuracy=0.94759 val_loss=0.51870 val_accuracy=0.84557 3.883 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:51 mixed_s1 epoch 21/40 loss=0.19773 accuracy=0.95004 val_loss=0.31554 val_accuracy=0.90605 3.999 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:55 mixed_s1 epoch 22/40 loss=0.18406 accuracy=0.95493 val_loss=0.29981 val_accuracy=0.91145 4.103 s | peak CUDA 1200.1 MiB
+2026-12-17 07:28:59 mixed_s1 epoch 23/40 loss=0.16641 accuracy=0.95901 val_loss=0.23199 val_accuracy=0.94168 4.177 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:03 mixed_s1 epoch 24/40 loss=0.16617 accuracy=0.95657 val_loss=0.42417 val_accuracy=0.87689 4.214 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:08 mixed_s1 epoch 25/40 loss=0.16059 accuracy=0.96146 val_loss=0.31265 val_accuracy=0.88445 4.24 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:12 mixed_s1 epoch 26/40 loss=0.14583 accuracy=0.96248 val_loss=0.20942 val_accuracy=0.94276 4.147 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:12 SAVED mixed_s1 epochs 26 best {'epoch': 18, 'seconds': 3.859, 'wall_time': 1797467319.3677945, 'time': '2026-12-17 07:28:39', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.935970664024353, 'loss': 0.23628506064414978, 'val_accuracy': 0.9438444972038269, 'val_loss': 0.1996617168188095}
+2026-12-17 07:29:12 BEGIN mixed_s2 device cuda:0 resume 0
+2026-12-17 07:29:17 mixed_s2 epoch 01/40 loss=1.76216 accuracy=0.32259 val_loss=2.08720 val_accuracy=0.11447 4.466 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:21 mixed_s2 epoch 02/40 loss=1.42314 accuracy=0.48736 val_loss=2.14262 val_accuracy=0.11447 4.074 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:25 mixed_s2 epoch 03/40 loss=1.18989 accuracy=0.62663 val_loss=2.22404 val_accuracy=0.11447 4.118 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:30 mixed_s2 epoch 04/40 loss=0.99675 accuracy=0.71758 val_loss=2.37152 val_accuracy=0.15335 4.246 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:34 mixed_s2 epoch 05/40 loss=0.86126 accuracy=0.76550 val_loss=2.42563 val_accuracy=0.15335 4.153 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:38 mixed_s2 epoch 06/40 loss=0.73911 accuracy=0.80139 val_loss=1.81095 val_accuracy=0.27646 4.319 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:42 mixed_s2 epoch 07/40 loss=0.64497 accuracy=0.82830 val_loss=1.24536 val_accuracy=0.55184 4.035 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:46 mixed_s2 epoch 08/40 loss=0.57233 accuracy=0.85420 val_loss=0.63679 val_accuracy=0.86393 4.003 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:50 mixed_s2 epoch 09/40 loss=0.50380 accuracy=0.86909 val_loss=0.56322 val_accuracy=0.84341 3.887 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:54 mixed_s2 epoch 10/40 loss=0.45036 accuracy=0.88458 val_loss=0.47314 val_accuracy=0.86825 3.964 s | peak CUDA 1200.1 MiB
+2026-12-17 07:29:58 mixed_s2 epoch 11/40 loss=0.39971 accuracy=0.90416 val_loss=0.30535 val_accuracy=0.92117 4.0 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:02 mixed_s2 epoch 12/40 loss=0.36822 accuracy=0.90640 val_loss=0.38007 val_accuracy=0.88661 4.077 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:06 mixed_s2 epoch 13/40 loss=0.32621 accuracy=0.92333 val_loss=0.25912 val_accuracy=0.93952 4.003 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:10 mixed_s2 epoch 14/40 loss=0.31414 accuracy=0.91660 val_loss=0.22851 val_accuracy=0.93413 3.909 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:14 mixed_s2 epoch 15/40 loss=0.29214 accuracy=0.92414 val_loss=0.23322 val_accuracy=0.93413 3.946 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:19 mixed_s2 epoch 16/40 loss=0.27025 accuracy=0.92945 val_loss=0.43076 val_accuracy=0.86501 4.203 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:23 mixed_s2 epoch 17/40 loss=0.24260 accuracy=0.93985 val_loss=0.30596 val_accuracy=0.89525 4.225 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:27 mixed_s2 epoch 18/40 loss=0.23678 accuracy=0.93658 val_loss=0.30139 val_accuracy=0.88985 4.316 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:32 mixed_s2 epoch 19/40 loss=0.22029 accuracy=0.94352 val_loss=0.24655 val_accuracy=0.92873 4.284 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:36 mixed_s2 epoch 20/40 loss=0.21962 accuracy=0.94372 val_loss=0.31700 val_accuracy=0.90497 4.188 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:40 mixed_s2 epoch 21/40 loss=0.20505 accuracy=0.94739 val_loss=0.23750 val_accuracy=0.90713 4.258 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:45 mixed_s2 epoch 22/40 loss=0.18267 accuracy=0.95453 val_loss=0.19114 val_accuracy=0.93736 4.342 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:49 mixed_s2 epoch 23/40 loss=0.17552 accuracy=0.95799 val_loss=0.30773 val_accuracy=0.90713 4.484 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:53 mixed_s2 epoch 24/40 loss=0.16044 accuracy=0.96024 val_loss=0.25080 val_accuracy=0.91469 4.226 s | peak CUDA 1200.1 MiB
+2026-12-17 07:30:58 mixed_s2 epoch 25/40 loss=0.15613 accuracy=0.96085 val_loss=0.31130 val_accuracy=0.89093 4.078 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:02 mixed_s2 epoch 26/40 loss=0.15221 accuracy=0.95983 val_loss=0.33721 val_accuracy=0.89525 4.151 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:08 mixed_s2 epoch 27/40 loss=0.14453 accuracy=0.96737 val_loss=0.25144 val_accuracy=0.92441 6.25 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:16 mixed_s2 epoch 28/40 loss=0.13467 accuracy=0.96737 val_loss=0.23165 val_accuracy=0.92333 8.18 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:25 mixed_s2 epoch 29/40 loss=0.11322 accuracy=0.97492 val_loss=0.22045 val_accuracy=0.92657 8.761 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:33 mixed_s2 epoch 30/40 loss=0.11593 accuracy=0.97268 val_loss=0.26351 val_accuracy=0.90497 8.098 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:33 SAVED mixed_s2 epochs 30 best {'epoch': 22, 'seconds': 4.342, 'wall_time': 1797467445.0540938, 'time': '2026-12-17 07:30:45', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.9545269012451172, 'loss': 0.1826736181974411, 'val_accuracy': 0.9373649954795837, 'val_loss': 0.19114311039447784}
+2026-12-17 07:31:34 BEGIN mixed_s3 device cuda:0 resume 0
+2026-12-17 07:31:40 mixed_s3 epoch 01/40 loss=1.77823 accuracy=0.32055 val_loss=2.08086 val_accuracy=0.15335 5.98 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:44 mixed_s3 epoch 02/40 loss=1.44109 accuracy=0.47206 val_loss=2.14133 val_accuracy=0.15335 4.248 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:49 mixed_s3 epoch 03/40 loss=1.22194 accuracy=0.60746 val_loss=2.28252 val_accuracy=0.15335 4.679 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:53 mixed_s3 epoch 04/40 loss=1.02464 accuracy=0.70249 val_loss=2.57672 val_accuracy=0.15335 4.404 s | peak CUDA 1200.1 MiB
+2026-12-17 07:31:58 mixed_s3 epoch 05/40 loss=0.87756 accuracy=0.75734 val_loss=2.67878 val_accuracy=0.15335 4.699 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:03 mixed_s3 epoch 06/40 loss=0.74983 accuracy=0.80383 val_loss=1.93100 val_accuracy=0.26350 4.547 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:08 mixed_s3 epoch 07/40 loss=0.64772 accuracy=0.83524 val_loss=1.04894 val_accuracy=0.60583 4.895 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:13 mixed_s3 epoch 08/40 loss=0.57447 accuracy=0.85175 val_loss=0.76215 val_accuracy=0.76458 4.89 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:17 mixed_s3 epoch 09/40 loss=0.50895 accuracy=0.86562 val_loss=0.55929 val_accuracy=0.82613 4.453 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:22 mixed_s3 epoch 10/40 loss=0.46094 accuracy=0.87969 val_loss=0.46345 val_accuracy=0.86717 4.643 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:27 mixed_s3 epoch 11/40 loss=0.40781 accuracy=0.89886 val_loss=0.56228 val_accuracy=0.80778 4.602 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:31 mixed_s3 epoch 12/40 loss=0.38691 accuracy=0.89682 val_loss=0.34337 val_accuracy=0.90173 4.404 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:36 mixed_s3 epoch 13/40 loss=0.34602 accuracy=0.90987 val_loss=0.44367 val_accuracy=0.85097 4.733 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:40 mixed_s3 epoch 14/40 loss=0.33129 accuracy=0.91191 val_loss=0.31315 val_accuracy=0.90173 4.447 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:45 mixed_s3 epoch 15/40 loss=0.29584 accuracy=0.92190 val_loss=0.37496 val_accuracy=0.87257 4.669 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:50 mixed_s3 epoch 16/40 loss=0.28832 accuracy=0.92516 val_loss=0.28714 val_accuracy=0.91577 4.564 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:54 mixed_s3 epoch 17/40 loss=0.25902 accuracy=0.93332 val_loss=0.42494 val_accuracy=0.88445 4.374 s | peak CUDA 1200.1 MiB
+2026-12-17 07:32:59 mixed_s3 epoch 18/40 loss=0.25264 accuracy=0.93169 val_loss=0.21054 val_accuracy=0.94492 4.488 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:03 mixed_s3 epoch 19/40 loss=0.22740 accuracy=0.94515 val_loss=0.23542 val_accuracy=0.94276 4.546 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:08 mixed_s3 epoch 20/40 loss=0.22763 accuracy=0.94168 val_loss=0.25221 val_accuracy=0.93305 4.562 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:12 mixed_s3 epoch 21/40 loss=0.22450 accuracy=0.94188 val_loss=0.20234 val_accuracy=0.94600 4.401 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:17 mixed_s3 epoch 22/40 loss=0.20060 accuracy=0.94739 val_loss=0.30206 val_accuracy=0.90605 4.429 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:21 mixed_s3 epoch 23/40 loss=0.18696 accuracy=0.94943 val_loss=0.19594 val_accuracy=0.94276 4.437 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:26 mixed_s3 epoch 24/40 loss=0.17428 accuracy=0.95534 val_loss=0.22336 val_accuracy=0.93521 4.473 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:30 mixed_s3 epoch 25/40 loss=0.17745 accuracy=0.95351 val_loss=0.30660 val_accuracy=0.90281 4.228 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:35 mixed_s3 epoch 26/40 loss=0.16661 accuracy=0.95779 val_loss=0.23813 val_accuracy=0.92117 4.295 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:39 mixed_s3 epoch 27/40 loss=0.14661 accuracy=0.96431 val_loss=0.22551 val_accuracy=0.93413 4.111 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:43 mixed_s3 epoch 28/40 loss=0.14688 accuracy=0.96309 val_loss=0.16795 val_accuracy=0.94168 4.279 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:48 mixed_s3 epoch 29/40 loss=0.13662 accuracy=0.96533 val_loss=0.20568 val_accuracy=0.92873 4.285 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:52 mixed_s3 epoch 30/40 loss=0.13636 accuracy=0.96513 val_loss=0.19825 val_accuracy=0.93521 4.303 s | peak CUDA 1200.1 MiB
+2026-12-17 07:33:56 mixed_s3 epoch 31/40 loss=0.12678 accuracy=0.97023 val_loss=0.26129 val_accuracy=0.91793 4.12 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:00 mixed_s3 epoch 32/40 loss=0.12526 accuracy=0.96860 val_loss=0.18879 val_accuracy=0.94384 4.154 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:04 mixed_s3 epoch 33/40 loss=0.12239 accuracy=0.96799 val_loss=0.26151 val_accuracy=0.92873 3.841 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:08 mixed_s3 epoch 34/40 loss=0.12992 accuracy=0.96595 val_loss=0.20582 val_accuracy=0.94600 4.02 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:12 mixed_s3 epoch 35/40 loss=0.11327 accuracy=0.97166 val_loss=0.16941 val_accuracy=0.94708 3.917 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:16 mixed_s3 epoch 36/40 loss=0.10264 accuracy=0.97512 val_loss=0.14479 val_accuracy=0.95680 3.911 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:20 mixed_s3 epoch 37/40 loss=0.10141 accuracy=0.97431 val_loss=0.18236 val_accuracy=0.94600 4.096 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:24 mixed_s3 epoch 38/40 loss=0.09663 accuracy=0.97635 val_loss=0.17418 val_accuracy=0.94708 4.148 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:29 mixed_s3 epoch 39/40 loss=0.09626 accuracy=0.97492 val_loss=0.15331 val_accuracy=0.95032 4.315 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:33 mixed_s3 epoch 40/40 loss=0.08809 accuracy=0.97737 val_loss=0.27844 val_accuracy=0.91145 4.017 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:33 SAVED mixed_s3 epochs 40 best {'epoch': 36, 'seconds': 3.911, 'wall_time': 1797467656.598454, 'time': '2026-12-17 07:34:16', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.975122332572937, 'loss': 0.10264408588409424, 'val_accuracy': 0.9568034410476685, 'val_loss': 0.14478516578674316}
+2026-12-17 07:34:34 BEGIN control_s1 device cuda:0 resume 0
+Model: "functional"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ input_layer (InputLayer)        │ (None, 198, 40, 1)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 99, 20, 64)     │         2,560 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu (ReLU)                    │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d                │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_1 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_2 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_1              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_3 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_4           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_4 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_2              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_5           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_5 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_6           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_6 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ depthwise_conv2d_3              │ (None, 99, 20, 64)     │           576 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_7           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_7 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_4 (Conv2D)               │ (None, 99, 20, 64)     │         4,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_8           │ (None, 99, 20, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_8 (ReLU)                  │ (None, 99, 20, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 64)             │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 8)              │           520 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 24,072 (94.03 KB)
+ Trainable params: 22,920 (89.53 KB)
+ Non-trainable params: 1,152 (4.50 KB)
+2026-12-17 07:34:38 control_s1 epoch 01/40 loss=1.77928 accuracy=0.30098 val_loss=2.08853 val_accuracy=0.15335 3.957 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:42 control_s1 epoch 02/40 loss=1.45199 accuracy=0.45840 val_loss=2.14016 val_accuracy=0.11447 4.209 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:46 control_s1 epoch 03/40 loss=1.24815 accuracy=0.57993 val_loss=2.17419 val_accuracy=0.11447 4.079 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:51 control_s1 epoch 04/40 loss=1.04036 accuracy=0.69025 val_loss=2.12758 val_accuracy=0.25594 4.257 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:55 control_s1 epoch 05/40 loss=0.89185 accuracy=0.74572 val_loss=1.92139 val_accuracy=0.26458 4.105 s | peak CUDA 1200.1 MiB
+2026-12-17 07:34:59 control_s1 epoch 06/40 loss=0.75815 accuracy=0.79710 val_loss=1.54192 val_accuracy=0.35313 4.179 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:03 control_s1 epoch 07/40 loss=0.65433 accuracy=0.82973 val_loss=0.85609 val_accuracy=0.77646 4.071 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:07 control_s1 epoch 08/40 loss=0.56079 accuracy=0.85950 val_loss=0.86932 val_accuracy=0.71598 3.976 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:11 control_s1 epoch 09/40 loss=0.51704 accuracy=0.86358 val_loss=0.62778 val_accuracy=0.77430 3.795 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:15 control_s1 epoch 10/40 loss=0.45429 accuracy=0.88275 val_loss=0.45426 val_accuracy=0.88877 3.989 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:19 control_s1 epoch 11/40 loss=0.42245 accuracy=0.89029 val_loss=0.37906 val_accuracy=0.89525 3.919 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:23 control_s1 epoch 12/40 loss=0.36609 accuracy=0.90375 val_loss=0.30286 val_accuracy=0.91037 4.039 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:27 control_s1 epoch 13/40 loss=0.32727 accuracy=0.91782 val_loss=0.35435 val_accuracy=0.91901 3.784 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:31 control_s1 epoch 14/40 loss=0.32238 accuracy=0.91599 val_loss=0.26986 val_accuracy=0.93305 3.912 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:35 control_s1 epoch 15/40 loss=0.29564 accuracy=0.91925 val_loss=0.32225 val_accuracy=0.90281 4.039 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:39 control_s1 epoch 16/40 loss=0.28006 accuracy=0.92190 val_loss=0.23753 val_accuracy=0.91901 3.971 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:43 control_s1 epoch 17/40 loss=0.25948 accuracy=0.92985 val_loss=0.30206 val_accuracy=0.89741 3.757 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:47 control_s1 epoch 18/40 loss=0.23488 accuracy=0.94066 val_loss=0.32944 val_accuracy=0.89093 4.082 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:51 control_s1 epoch 19/40 loss=0.21887 accuracy=0.94229 val_loss=0.18367 val_accuracy=0.96004 4.107 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:55 control_s1 epoch 20/40 loss=0.21300 accuracy=0.94617 val_loss=0.23826 val_accuracy=0.93952 3.775 s | peak CUDA 1200.1 MiB
+2026-12-17 07:35:59 control_s1 epoch 21/40 loss=0.19890 accuracy=0.94800 val_loss=0.19221 val_accuracy=0.94816 3.759 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:03 control_s1 epoch 22/40 loss=0.18697 accuracy=0.95392 val_loss=0.22594 val_accuracy=0.92549 4.071 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:07 control_s1 epoch 23/40 loss=0.17026 accuracy=0.95575 val_loss=0.17094 val_accuracy=0.95248 4.079 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:11 control_s1 epoch 24/40 loss=0.16980 accuracy=0.95616 val_loss=0.42373 val_accuracy=0.86393 3.988 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:15 control_s1 epoch 25/40 loss=0.16669 accuracy=0.95697 val_loss=0.25812 val_accuracy=0.90929 3.784 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:19 control_s1 epoch 26/40 loss=0.15471 accuracy=0.96085 val_loss=0.16202 val_accuracy=0.95140 3.905 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:23 control_s1 epoch 27/40 loss=0.13284 accuracy=0.96962 val_loss=0.24952 val_accuracy=0.91145 4.183 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:28 control_s1 epoch 28/40 loss=0.13673 accuracy=0.96513 val_loss=0.19892 val_accuracy=0.93089 4.483 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:31 control_s1 epoch 29/40 loss=0.12806 accuracy=0.97002 val_loss=0.23259 val_accuracy=0.92009 3.873 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:36 control_s1 epoch 30/40 loss=0.12443 accuracy=0.96941 val_loss=0.15535 val_accuracy=0.95356 4.156 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:40 control_s1 epoch 31/40 loss=0.11519 accuracy=0.97206 val_loss=0.22809 val_accuracy=0.92549 3.988 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:44 control_s1 epoch 32/40 loss=0.11665 accuracy=0.97247 val_loss=0.21601 val_accuracy=0.92873 3.933 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:47 control_s1 epoch 33/40 loss=0.11089 accuracy=0.97329 val_loss=0.23348 val_accuracy=0.92441 3.77 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:51 control_s1 epoch 34/40 loss=0.10409 accuracy=0.97227 val_loss=0.36720 val_accuracy=0.89417 3.948 s | peak CUDA 1200.1 MiB
+2026-12-17 07:36:56 control_s1 epoch 35/40 loss=0.11013 accuracy=0.96982 val_loss=0.20346 val_accuracy=0.91793 4.064 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:00 control_s1 epoch 36/40 loss=0.10681 accuracy=0.97145 val_loss=0.23255 val_accuracy=0.91145 4.165 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:04 control_s1 epoch 37/40 loss=0.09442 accuracy=0.97737 val_loss=0.16971 val_accuracy=0.94708 3.855 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:08 control_s1 epoch 38/40 loss=0.08249 accuracy=0.98124 val_loss=0.17355 val_accuracy=0.94276 4.024 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:08 SAVED control_s1 epochs 38 best {'epoch': 30, 'seconds': 4.156, 'wall_time': 1797467796.1022005, 'time': '2026-12-17 07:36:36', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.9694127440452576, 'loss': 0.12442957609891891, 'val_accuracy': 0.9535636901855469, 'val_loss': 0.15535268187522888}
+2026-12-17 07:37:08 BEGIN control_s2 device cuda:0 resume 0
+2026-12-17 07:37:12 control_s2 epoch 01/40 loss=1.72365 accuracy=0.33279 val_loss=2.08609 val_accuracy=0.11447 4.017 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:16 control_s2 epoch 02/40 loss=1.38338 accuracy=0.49816 val_loss=2.13747 val_accuracy=0.11447 3.933 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:20 control_s2 epoch 03/40 loss=1.15888 accuracy=0.63234 val_loss=2.23984 val_accuracy=0.11447 4.074 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:27 control_s2 epoch 04/40 loss=0.96924 accuracy=0.71778 val_loss=2.32036 val_accuracy=0.11447 6.025 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:31 control_s2 epoch 05/40 loss=0.83492 accuracy=0.76794 val_loss=2.15134 val_accuracy=0.25054 4.683 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:35 control_s2 epoch 06/40 loss=0.70984 accuracy=0.80934 val_loss=2.05617 val_accuracy=0.26890 3.77 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:39 control_s2 epoch 07/40 loss=0.61325 accuracy=0.83605 val_loss=1.33487 val_accuracy=0.42657 3.994 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:43 control_s2 epoch 08/40 loss=0.54480 accuracy=0.85869 val_loss=0.77856 val_accuracy=0.75054 4.031 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:47 control_s2 epoch 09/40 loss=0.48132 accuracy=0.87031 val_loss=0.54527 val_accuracy=0.83909 3.958 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:51 control_s2 epoch 10/40 loss=0.43738 accuracy=0.88336 val_loss=0.39826 val_accuracy=0.88121 3.751 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:55 control_s2 epoch 11/40 loss=0.39410 accuracy=0.90110 val_loss=0.36335 val_accuracy=0.89309 4.046 s | peak CUDA 1200.1 MiB
+2026-12-17 07:37:59 control_s2 epoch 12/40 loss=0.36401 accuracy=0.90334 val_loss=0.26650 val_accuracy=0.92441 3.913 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:03 control_s2 epoch 13/40 loss=0.32538 accuracy=0.91762 val_loss=0.27967 val_accuracy=0.92657 3.935 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:07 control_s2 epoch 14/40 loss=0.30813 accuracy=0.91578 val_loss=0.25595 val_accuracy=0.93629 3.937 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:11 control_s2 epoch 15/40 loss=0.29433 accuracy=0.92170 val_loss=0.33115 val_accuracy=0.88877 3.925 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:15 control_s2 epoch 16/40 loss=0.27006 accuracy=0.93189 val_loss=0.24297 val_accuracy=0.92765 3.988 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:19 control_s2 epoch 17/40 loss=0.24620 accuracy=0.93495 val_loss=0.51224 val_accuracy=0.80886 4.166 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:23 control_s2 epoch 18/40 loss=0.23525 accuracy=0.93781 val_loss=0.29905 val_accuracy=0.90605 3.977 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:27 control_s2 epoch 19/40 loss=0.22296 accuracy=0.94209 val_loss=0.29233 val_accuracy=0.91685 3.956 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:31 control_s2 epoch 20/40 loss=0.21193 accuracy=0.94515 val_loss=0.29660 val_accuracy=0.91145 3.805 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:35 control_s2 epoch 21/40 loss=0.20267 accuracy=0.94759 val_loss=0.36174 val_accuracy=0.87797 3.905 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:39 control_s2 epoch 22/40 loss=0.18502 accuracy=0.95024 val_loss=0.18594 val_accuracy=0.94600 3.808 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:43 control_s2 epoch 23/40 loss=0.17482 accuracy=0.95392 val_loss=0.21109 val_accuracy=0.93089 3.717 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:46 control_s2 epoch 24/40 loss=0.15977 accuracy=0.96044 val_loss=0.29217 val_accuracy=0.90281 3.697 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:50 control_s2 epoch 25/40 loss=0.15525 accuracy=0.95840 val_loss=0.20582 val_accuracy=0.92873 3.695 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:54 control_s2 epoch 26/40 loss=0.15603 accuracy=0.96146 val_loss=0.19919 val_accuracy=0.94708 3.685 s | peak CUDA 1200.1 MiB
+2026-12-17 07:38:58 control_s2 epoch 27/40 loss=0.14976 accuracy=0.96268 val_loss=0.37282 val_accuracy=0.87041 3.704 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:01 control_s2 epoch 28/40 loss=0.13808 accuracy=0.96431 val_loss=0.60632 val_accuracy=0.81533 3.705 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:05 control_s2 epoch 29/40 loss=0.12222 accuracy=0.97043 val_loss=0.35477 val_accuracy=0.88337 3.708 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:09 control_s2 epoch 30/40 loss=0.11806 accuracy=0.97369 val_loss=0.16587 val_accuracy=0.94168 3.69 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:13 control_s2 epoch 31/40 loss=0.10480 accuracy=0.97573 val_loss=0.12751 val_accuracy=0.96004 3.7 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:16 control_s2 epoch 32/40 loss=0.10964 accuracy=0.97247 val_loss=0.22900 val_accuracy=0.92117 3.686 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:20 control_s2 epoch 33/40 loss=0.10959 accuracy=0.97206 val_loss=0.18338 val_accuracy=0.94708 3.697 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:24 control_s2 epoch 34/40 loss=0.11346 accuracy=0.97247 val_loss=0.29137 val_accuracy=0.90821 3.69 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:28 control_s2 epoch 35/40 loss=0.09920 accuracy=0.97553 val_loss=0.16056 val_accuracy=0.95788 3.706 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:31 control_s2 epoch 36/40 loss=0.09980 accuracy=0.97757 val_loss=0.14895 val_accuracy=0.95572 3.696 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:35 control_s2 epoch 37/40 loss=0.09978 accuracy=0.97512 val_loss=0.14206 val_accuracy=0.95248 3.715 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:39 control_s2 epoch 38/40 loss=0.10030 accuracy=0.97329 val_loss=0.20808 val_accuracy=0.93305 3.692 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:43 control_s2 epoch 39/40 loss=0.07972 accuracy=0.98471 val_loss=0.20132 val_accuracy=0.92981 3.708 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:43 SAVED control_s2 epochs 39 best {'epoch': 31, 'seconds': 3.7, 'wall_time': 1797467953.1025922, 'time': '2026-12-17 07:39:13', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.9757341146469116, 'loss': 0.10480135679244995, 'val_accuracy': 0.96004319190979, 'val_loss': 0.127506822347641}
+2026-12-17 07:39:43 BEGIN control_s3 device cuda:0 resume 0
+2026-12-17 07:39:47 control_s3 epoch 01/40 loss=1.73253 accuracy=0.33401 val_loss=2.08602 val_accuracy=0.15335 3.758 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:51 control_s3 epoch 02/40 loss=1.38686 accuracy=0.50041 val_loss=2.16279 val_accuracy=0.15335 3.693 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:54 control_s3 epoch 03/40 loss=1.16660 accuracy=0.64274 val_loss=2.28917 val_accuracy=0.15335 3.713 s | peak CUDA 1200.1 MiB
+2026-12-17 07:39:58 control_s3 epoch 04/40 loss=0.97639 accuracy=0.72166 val_loss=2.40627 val_accuracy=0.16199 3.72 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:02 control_s3 epoch 05/40 loss=0.83472 accuracy=0.77121 val_loss=2.29815 val_accuracy=0.18898 3.714 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:06 control_s3 epoch 06/40 loss=0.70425 accuracy=0.82157 val_loss=1.69860 val_accuracy=0.27322 3.88 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:10 control_s3 epoch 07/40 loss=0.60872 accuracy=0.84788 val_loss=1.14680 val_accuracy=0.57559 3.784 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:13 control_s3 epoch 08/40 loss=0.53573 accuracy=0.86480 val_loss=0.66344 val_accuracy=0.81425 3.697 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:17 control_s3 epoch 09/40 loss=0.47125 accuracy=0.87806 val_loss=0.55974 val_accuracy=0.81317 3.972 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:21 control_s3 epoch 10/40 loss=0.42407 accuracy=0.88785 val_loss=0.53341 val_accuracy=0.84557 3.789 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:25 control_s3 epoch 11/40 loss=0.37694 accuracy=0.90477 val_loss=0.38949 val_accuracy=0.88445 4.095 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:29 control_s3 epoch 12/40 loss=0.34902 accuracy=0.91415 val_loss=0.34779 val_accuracy=0.88877 3.914 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:33 control_s3 epoch 13/40 loss=0.32110 accuracy=0.91864 val_loss=0.38894 val_accuracy=0.87257 3.949 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:37 control_s3 epoch 14/40 loss=0.30236 accuracy=0.91864 val_loss=0.25126 val_accuracy=0.93844 3.844 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:41 control_s3 epoch 15/40 loss=0.26638 accuracy=0.93230 val_loss=0.24311 val_accuracy=0.92981 3.765 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:45 control_s3 epoch 16/40 loss=0.26217 accuracy=0.93026 val_loss=0.25011 val_accuracy=0.93844 3.822 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:49 control_s3 epoch 17/40 loss=0.23954 accuracy=0.93903 val_loss=0.26758 val_accuracy=0.92441 3.789 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:53 control_s3 epoch 18/40 loss=0.22748 accuracy=0.93903 val_loss=0.32436 val_accuracy=0.90173 3.766 s | peak CUDA 1200.1 MiB
+2026-12-17 07:40:56 control_s3 epoch 19/40 loss=0.20154 accuracy=0.94902 val_loss=0.21435 val_accuracy=0.93413 3.76 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:00 control_s3 epoch 20/40 loss=0.20040 accuracy=0.94923 val_loss=0.34136 val_accuracy=0.88445 3.873 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:04 control_s3 epoch 21/40 loss=0.19417 accuracy=0.95188 val_loss=0.20927 val_accuracy=0.93952 3.824 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:08 control_s3 epoch 22/40 loss=0.17506 accuracy=0.95677 val_loss=0.27200 val_accuracy=0.90389 3.865 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:12 control_s3 epoch 23/40 loss=0.16690 accuracy=0.95779 val_loss=0.27051 val_accuracy=0.91685 3.771 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:16 control_s3 epoch 24/40 loss=0.15026 accuracy=0.96248 val_loss=0.25535 val_accuracy=0.91577 3.756 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:19 control_s3 epoch 25/40 loss=0.16314 accuracy=0.95799 val_loss=0.59422 val_accuracy=0.83801 3.755 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:23 control_s3 epoch 26/40 loss=0.15337 accuracy=0.96085 val_loss=0.17809 val_accuracy=0.94384 3.77 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:27 control_s3 epoch 27/40 loss=0.13033 accuracy=0.96860 val_loss=0.21294 val_accuracy=0.93844 3.762 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:31 control_s3 epoch 28/40 loss=0.13289 accuracy=0.96819 val_loss=0.24295 val_accuracy=0.91469 3.782 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:35 control_s3 epoch 29/40 loss=0.11796 accuracy=0.97308 val_loss=0.58510 val_accuracy=0.82397 3.829 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:39 control_s3 epoch 30/40 loss=0.11986 accuracy=0.97186 val_loss=0.14128 val_accuracy=0.95896 3.772 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:42 control_s3 epoch 31/40 loss=0.10557 accuracy=0.97818 val_loss=0.16725 val_accuracy=0.95572 3.763 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:46 control_s3 epoch 32/40 loss=0.11229 accuracy=0.97308 val_loss=0.24574 val_accuracy=0.92117 3.786 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:50 control_s3 epoch 33/40 loss=0.09648 accuracy=0.97614 val_loss=0.16772 val_accuracy=0.94600 3.768 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:54 control_s3 epoch 34/40 loss=0.10884 accuracy=0.97166 val_loss=0.21814 val_accuracy=0.93413 3.778 s | peak CUDA 1200.1 MiB
+2026-12-17 07:41:58 control_s3 epoch 35/40 loss=0.09732 accuracy=0.97512 val_loss=0.16495 val_accuracy=0.95140 3.767 s | peak CUDA 1200.1 MiB
+2026-12-17 07:42:02 control_s3 epoch 36/40 loss=0.08504 accuracy=0.98165 val_loss=0.24741 val_accuracy=0.91793 3.78 s | peak CUDA 1200.1 MiB
+2026-12-17 07:42:05 control_s3 epoch 37/40 loss=0.10280 accuracy=0.97471 val_loss=0.30738 val_accuracy=0.91577 3.786 s | peak CUDA 1200.1 MiB
+2026-12-17 07:42:09 control_s3 epoch 38/40 loss=0.09831 accuracy=0.97268 val_loss=0.17570 val_accuracy=0.94708 3.759 s | peak CUDA 1200.1 MiB
+2026-12-17 07:42:09 SAVED control_s3 epochs 38 best {'epoch': 30, 'seconds': 3.772, 'wall_time': 1797468099.06306, 'time': '2026-12-17 07:41:39', 'gpu_peak_MiB': 1200.1, 'accuracy': 0.9718596935272217, 'loss': 0.11985795944929123, 'val_accuracy': 0.9589632749557495, 'val_loss': 0.14128467440605164}
+2026-12-17 07:42:09 TRAINING COMPLETE

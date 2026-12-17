@@ -1,0 +1,5 @@
+W1217 07:27:01.895000 35664 torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797467223.902910   25244 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797467227.993167   25244 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.

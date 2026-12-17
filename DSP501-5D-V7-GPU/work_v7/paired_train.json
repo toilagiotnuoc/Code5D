@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "patience": 8,
+  "warmup": 10,
+  "epochs": 40,
+  "batch": 64,
+  "lr": 0.001,
+  "real_fraction": 0.5,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "keras": "3.16.0.dev2026100804",
+  "torch": "2.14.1+cu130"
+}

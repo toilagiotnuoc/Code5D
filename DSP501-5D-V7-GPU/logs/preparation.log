@@ -1,0 +1,38 @@
+2026-12-16 21:08:19 full
+classes ['dat_ho_boi', 'dat_san_tap', 'dat_tiec', 'doc_email', 'dong_cua', 'mo_cua', 'mo_dieu_hoa', 'mo_email', 'mo_nhac', 'mo_tivi', 'soan_email', 'tat_dieu_hoa', 'tat_email', 'tat_nhac', 'tat_tivi', 'thanh_toan_hoa_don_bao_tri', 'thanh_toan_hoa_don_mua_hang', 'thanh_toan_hoa_don_ve_sinh', 'tra_loi_email'] wavs 15556
+quat seconds 61.34 RMS 0.09523944069550801 peak 0.234283447265625
+tv seconds 216.245 RMS 0.0029028645339107626 peak 0.29693603515625
+quat_train seconds 85.43475 RMS 0.004201221688163448 peak 0.025421142578125
+tv_train seconds 27.456 RMS 0.0012521078663231564 peak 0.008392333984375
+Thu muc lenh dung: ['dat_ho_boi', 'dat_san_tap', 'dat_tiec', 'doc_email', 'dong_cua', 'mo_cua', 'mo_dieu_hoa', 'mo_email', 'mo_nhac', 'mo_tivi', 'soan_email', 'tat_dieu_hoa', 'tat_email', 'tat_nhac', 'tat_tivi', 'thanh_toan_hoa_don_bao_tri', 'thanh_toan_hoa_don_mua_hang', 'thanh_toan_hoa_don_ve_sinh', 'tra_loi_email'] | bo qua: ['invalid']
+Loai 126 ban ghi nen on/hong (chi tiet: work_v7/bo_qua.csv): {'tat_nhac': 28, 'mo_nhac': 23, 'tat_dieu_hoa': 18, 'mo_dieu_hoa': 15, 'mo_tivi': 11, 'tat_tivi': 11, 'tat_email': 4, 'thanh_toan_hoa_don_ve_sinh': 3, 'mo_cua': 3, 'soan_email': 2, 'dat_tiec': 2, 'dat_san_tap': 1, 'dat_ho_boi': 1, 'thanh_toan_hoa_don_bao_tri': 1, 'mo_email': 1, 'doc_email': 1, 'tra_loi_email': 1}
+5856 mau lenh/khac; 2433 mau dai hon 2.0 s da duoc cat quanh tam nang luong
+So nguoi noi train/dev/test: {'dev': 32, 'test': 32, 'train': 147}
+Lop im lang tap train: 702 mau, trong do 351 mau tu nhieu that (SNR tuong duong (-10, 30) dB); dev/test: nen rat nho
+split         dev  test  train
+label                         
+im_lang       142   156    702
+khac          137   149    694
+mo_dieu_hoa   107   120    588
+mo_nhac       106   118    587
+mo_tivi       108   126    596
+tat_dieu_hoa  110   117    578
+tat_nhac      109   120    561
+tat_tivi      107   120    598
+Nhieu quat: 61 s
+Nhieu tv: 216 s
+speaker overlap = 0
+2026-12-16 21:09:00 pilot
+(1) Kiem tra tron SNR
+ nhieu  snr_muc_tieu  snr_do_tb  snr_do_dlc  ty_le_phai_thu_nho
+ quat            10     10.002       0.052               0.033
+ quat             0      0.005       0.165               0.120
+ quat            -5     -4.994       0.295               0.173
+   tv            10     10.005       0.055               0.037
+   tv             0      0.013       0.173               0.143
+   tv            -5     -4.979       0.307               0.267
+(2) quat: nang luong co nhieu -16.2 dB, P1 -19.2 dB, P2 -21.2 dB
+(2) tv: nang luong co nhieu -16.2 dB, P1 -17.0 dB, P2 -20.5 dB
+(3) mo_tivi vs tat_tivi: {'sach': 0.8, 'quat 0dB': 0.749, 'tv 0dB': 0.498}
+(3) mo_dieu_hoa vs tat_dieu_hoa: {'sach': 0.747, 'quat 0dB': 0.7, 'tv 0dB': 0.562}
+(3) mo_nhac vs tat_nhac: {'sach': 0.721, 'quat 0dB': 0.73, 'tv 0dB': 0.605}
